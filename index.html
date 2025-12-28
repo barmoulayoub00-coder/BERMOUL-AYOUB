@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bermoul Ayoub | Full-Stack Developer</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;900&family=Poppins:wght@400;600;800&family=Rajdhani:wght@700;800&display=swap" rel="stylesheet"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+    <style>
+        html { scroll-behavior: smooth; }
+
+        :root {
+            --dark-bg: #000000; --deep-bg: #030307;
+            --primary-neon: #00e5ff; --secondary-neon: #00bfff;
+            --text-color: #f0f8ff; --glow-light: rgba(0, 229, 255, 0.8);
+            --glow-shadow: rgba(0, 229, 255, 0.4); --transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --border-radius: 12px; --main-font: 'Tajawal', sans-serif;
+        }
+
+        html[lang="en"] body, html[lang="fr"] body { --main-font: 'Poppins', sans-serif; }
+
+        body.light-mode {
+            --deep-bg: #f5f7fa; --dark-bg: #ffffff;
+            --text-color: #1a1a1a; --primary-neon: #007bff; --secondary-neon: #0056b3;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--main-font); }
+
+        body {
+            background-color: var(--deep-bg); color: var(--text-color);
+            line-height: 1.7; overflow-x: hidden; transition: background 0.3s ease;
+        }
+
+        /* Header */
+        .header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 8%; background-color: var(--deep-bg);
+            position: sticky; top: 0; z-index: 2000;
+            border-bottom: 2px solid rgba(0, 229, 255, 0.1);
+        }
+
+        .logo { font-family: 'Rajdhani'; font-size: 32px; font-weight: 900; color: var(--text-color); text-shadow: 0 0 5px var(--primary-neon); }
+
+        .navbar a { position: relative; padding: 10px 15px; font-size: 17px; text-decoration: none; color: inherit; font-weight: 700; }
+        .navbar a::after {
+            content: ''; position: absolute; right: 50%; transform: translateX(50%);
+            bottom: 0; width: 0; height: 3px; background: var(--primary-neon);
+            box-shadow: 0 0 10px var(--glow-light); transition: width 0.3s ease;
+        }
+        .navbar a:hover::after, .navbar a.active::after { width: 100%; }
+
+        .header-actions { display: flex; align-items: center; gap: 10px; }
+        .icon-action {
+            background: none; border: 1px solid rgba(0, 229, 255, 0.3);
+            color: var(--primary-neon); font-size: 20px; cursor: pointer; border-radius: 50%; 
+            transition: 0.3s; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;
+        }
+        .icon-action:hover { background: var(--primary-neon); color: #000; box-shadow: 0 0 15px var(--primary-neon); }
+
+        /* Hero */
+        .hero { display: flex; justify-content: space-between; align-items: center; padding: 60px 8%; min-height: 80vh; position: relative; }
+        .hero-content { max-width: 50%; z-index: 10; }
+        .main-title { font-size: clamp(30px, 5vw, 50px); font-weight: 900; line-height: 1.1; }
+        .gradient-text { background: linear-gradient(90deg, var(--secondary-neon), var(--primary-neon)); -webkit-background-clip: text; -webkit-fill-color: transparent; }
+        .role { font-family: 'Rajdhani'; font-size: 26px; margin-bottom: 20px; height: 40px; color: var(--secondary-neon); }
+        
+        .hero-image-container { position: relative; width: clamp(250px, 30vw, 400px); height: clamp(250px, 30vw, 400px); animation: moveUpDown 8s ease-in-out infinite alternate; }
+        .border-wrapper { width: 100%; height: 100%; border-radius: 50%; border: 4px solid var(--primary-neon); box-shadow: 0 0 30px var(--glow-light); overflow: hidden; }
+        .hero-image { width: 100%; height: 100%; object-fit: cover; }
+        @keyframes moveUpDown { 0% { transform: translateY(-5%); } 100% { transform: translateY(5%); } }
+
+        /* Sections & Cards */
+        .section-padding { padding: 80px 8%; text-align: center; }
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 40px; }
+        
+        .card { 
+            padding: 25px; background: var(--dark-bg); border: 2px solid rgba(0, 229, 255, 0.15); 
+            border-radius: var(--border-radius); transition: var(--transition); overflow: hidden; position: relative;
+        }
+        .card:hover { transform: translateY(-15px) scale(1.02); border-color: var(--primary-neon); box-shadow: 0 15px 35px var(--glow-shadow); }
+        .card i { font-size: 45px; color: var(--primary-neon); margin-bottom: 15px; transition: 0.3s; }
+
+        .project-img-box { width: 100%; height: 180px; border-radius: 8px; overflow: hidden; margin-bottom: 15px; border: 1px solid rgba(0, 229, 255, 0.1); position: relative; }
+        .project-img { width: 100%; height: 100%; object-fit: contain; background: #0a0a0a; transition: 0.5s; }
+        
+        /* Video Styling */
+        .project-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none; /* لمنع تداخل التحكم بالفيديو مع نقرة الكارط */
+        }
+        .card:hover .project-video.playing { opacity: 1; }
+        .card:hover .project-img { opacity: 0; }
+
+        .project-link { display: inline-block; margin-top: 15px; padding: 10px 25px; border: 2px solid var(--primary-neon); color: var(--primary-neon); text-decoration: none; border-radius: 5px; font-weight: bold; transition: 0.3s; }
+        .project-link:hover { background: var(--primary-neon); color: #000; box-shadow: 0 0 15px var(--primary-neon); }
+
+        /* Form */
+        .contact-form { max-width: 600px; margin: 40px auto; padding: 30px; background: rgba(255,255,255,0.02); border-radius: 15px; border: 1px solid rgba(0, 229, 255, 0.1); }
+        .input-group { position: relative; margin-bottom: 35px; }
+        .input-group input, .input-group textarea { 
+            width: 100%; padding: 15px; background: transparent; 
+            border: 2px solid rgba(0,229,255,0.1); border-radius: 8px; color: inherit; outline: none; transition: 0.3s;
+        }
+        .input-group label { position: absolute; top: 15px; right: 15px; pointer-events: none; transition: 0.3s; opacity: 0.6; }
+        html[dir="ltr"] .input-group label { right: auto; left: 15px; }
+        
+        .input-group input:focus, .input-group textarea:focus { border-color: var(--primary-neon); box-shadow: 0 0 10px var(--glow-shadow); }
+        .input-group input:focus ~ label, .input-group input:valid ~ label,
+        .input-group textarea:focus ~ label, .input-group textarea:valid ~ label {
+            top: -25px; font-size: 14px; color: var(--primary-neon); opacity: 1; font-weight: bold;
+        }
+
+        .submit-btn { 
+            padding: 15px 30px; background: linear-gradient(45deg, var(--primary-neon), var(--secondary-neon)); 
+            border: none; border-radius: 50px; font-weight: 800; cursor: pointer; color: #000; transition: 0.3s;
+        }
+        .submit-btn:hover { box-shadow: 0 0 20px var(--primary-neon); transform: scale(1.05); }
+
+        /* Menus */
+        .lang-menu { position: absolute; top: 100%; right: 0; background-color: var(--dark-bg); border: 2px solid var(--primary-neon); border-radius: 8px; min-width: 120px; display: none; flex-direction: column; z-index: 3000; margin-top: 5px; }
+        .lang-menu.show { display: flex; }
+        .lang-item { padding: 12px; cursor: pointer; text-align: center; border-bottom: 1px solid rgba(0,229,255,0.1); transition: 0.2s; font-weight: bold; }
+        .lang-item:hover { background-color: var(--primary-neon); color: #000; }
+
+        /* Footer */
+        .footer-minimal { background: var(--dark-bg); padding: 40px 8% 20px; border-top: 1px solid rgba(0, 229, 255, 0.1); margin-top: 50px; }
+        .footer-container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 30px; }
+        .footer-info { flex: 1; min-width: 250px; }
+        .footer-contact-item { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; text-decoration: none; color: var(--text-color); font-weight: 600; transition: 0.3s; }
+        .footer-contact-item:hover { color: var(--primary-neon); transform: translateX(-5px); }
+
+        .social-icons-glow { display: flex; gap: 15px; margin-top: 20px; }
+        .social-btn {
+            width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 20px; text-decoration: none; border: 1px solid rgba(0, 229, 255, 0.2); transition: 0.4s; color: var(--text-color);
+        }
+        .fb:hover { background: #1877F2; border-color: #1877F2; color: #fff; box-shadow: 0 0 15px #1877F2; }
+        .ig:hover { background: #E4405F; border-color: #E4405F; color: #fff; box-shadow: 0 0 15px #E4405F; }
+        .wa:hover { background: #25D366; border-color: #25D366; color: #fff; box-shadow: 0 0 15px #25D366; }
+
+        .small-map { width: 140px; height: 140px; border-radius: 15px; overflow: hidden; border: 2px solid var(--primary-neon); box-shadow: 0 0 10px var(--glow-shadow); transition: 0.3s; }
+        .small-map:hover { transform: scale(1.1); box-shadow: 0 0 20px var(--primary-neon); }
+
+        @media (max-width: 968px) {
+            .hero { flex-direction: column-reverse; text-align: center; padding: 40px 5%; }
+            .hero-content { max-width: 100%; } .navbar { display: none; }
+            .footer-container { flex-direction: column; text-align: center; }
+            .footer-contact-item { justify-content: center; } .social-icons-glow { justify-content: center; }
+        }
+    </style>
+</head>
+<body class="dark-mode">
+
+    <header class="header">
+        <div class="logo">AYOUB</div>
+        <nav class="navbar">
+            <a href="#home" class="nav-link active" data-key="nav-home">الرئيسية</a>
+            <a href="#skills" data-key="nav-skills">المهارات</a>
+            <a href="#projects" data-key="nav-projects">المشاريع</a>
+            <a href="#certificates" data-key="nav-certs">الشهادات</a>
+            <a href="#contact" data-key="nav-contact">اتصل بي</a>
+        </nav>
+        <div class="header-actions">
+            <div style="position: relative;">
+                <button class="icon-action" id="lang-btn" title="Language"><i class="fas fa-globe"></i></button>
+                <div class="lang-menu" id="lang-menu">
+                    <div class="lang-item" onclick="changeLanguage('ar')">العربية</div>
+                    <div class="lang-item" onclick="changeLanguage('en')">English</div>
+                    <div class="lang-item" onclick="changeLanguage('fr')">Français</div>
+                </div>
+            </div>
+            <button id="theme-switcher" class="icon-action" title="Theme"><i class="fas fa-sun"></i></button>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content" data-aos="fade-left">
+            <p data-key="hero-hello">مرحباً بك، أنا أيوب</p>
+            <h1 class="main-title"><span data-key="hero-name-f">Bermoul</span> <span class="gradient-text" data-key="hero-name-l">Ayoub</span></h1>
+            <h2 class="role"><span id="typing-text"></span><span style="color:var(--primary-neon); animation: blink 0.7s infinite;">|</span></h2>
+            <p class="description" data-key="hero-desc">مطور Full-Stack متخصص في بناء تطبيقات ويب احترافية ومبتكرة بجودة عالية.</p>
+            
+            <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: 25px; justify-content: inherit;">
+                <a href="#contact" class="submit-btn" style="text-decoration:none; display:flex; align-items:center;" data-key="hero-btn">تواصل معي</a>
+                <a href="BERMOUL AYOUB CV.pdf" download class="submit-btn" style="background: transparent; border: 2px solid var(--primary-neon); color: var(--primary-neon); text-decoration: none; display: flex; align-items: center; justify-content: center;" data-key="cv-btn">تحميل CV</a>
+            </div>
+        </div>
+        <div class="hero-image-container" data-aos="zoom-in">
+            <div class="border-wrapper"><img src="bbb.jpg" alt="Profile" class="hero-image"></div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="skills">
+        <h2 class="gradient-text" style="font-size: 35px;" data-key="skills-title" data-aos="fade-up">مهاراتي وتخصصاتي</h2>
+        <div class="grid-container">
+            <div class="card" data-aos="fade-up">
+                <i class="fas fa-laptop-code"></i>
+                <h3 data-key="s1-t">تطوير الواجهات</h3>
+                <p data-key="s1-d">بناء واجهات مستخدم تفاعلية باستخدام React و Tailwind CSS.</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-server"></i>
+                <h3 data-key="s2-t">البرمجة الخلفية</h3>
+                <p data-key="s2-d">تطوير أنظمة خلفية قوية باستخدام Node.js و Express.</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-database"></i>
+                <h3 data-key="s3-t">قواعد البيانات</h3>
+                <p data-key="s3-d">تصميم وإدارة قواعد البيانات MongoDB و SQL.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="projects">
+        <h2 class="gradient-text" style="font-size: 35px;" data-key="projects-header" data-aos="fade-up">آخر أعمالي</h2>
+        <div class="grid-container">
+            
+            <div class="card project-card" data-aos="flip-left">
+                <div class="project-img-box">
+                    <img src="Projects/p1.png" alt="Project 1" class="project-img">
+                    <video class="project-video" muted playsinline loop>
+                        <source src="Projects/vp1.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <h3 data-key="p1-t">مشروع Louis Vuitton</h3>
+                <p data-key="p1-d">تصميم واجهة متجر الكتروني متكامل بجودة عالية.</p>
+                <a href="#" class="project-link" data-key="p-link">معاينة المشروع</a>
+            </div>
+
+            <div class="card project-card" data-aos="flip-left" data-aos-delay="100">
+                <div class="project-img-box">
+                    <img src="Projects/p2.png" alt="Project 2" class="project-img">
+                    <video class="project-video" muted playsinline loop>
+                        <source src="Projects/vp2.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <h3 data-key="p2-t">متجر Ayoub Store</h3>
+                <p data-key="p2-d">منصة متكاملة لعرض و ادارة المنتجات مع لوحة تحكم.</p>
+                <a href="#" class="project-link" data-key="p-link">معاينة المشروع</a>
+            </div>
+
+            <div class="card project-card" data-aos="flip-left" data-aos-delay="200">
+                <div class="project-img-box">
+                    <img src="Projects/p3.png" alt="Project 3" class="project-img">
+                    <video class="project-video" muted playsinline loop>
+                        <source src="Projects/vp3.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <h3 data-key="p3-t">CyberDev Portfolio</h3>
+                <p data-key="p3-d">موقع تعريفي للخدمات التقنية والبرمجية.</p>
+                <a href="#" class="project-link" data-key="p-link">معاينة المشروع</a>
+            </div>
+
+            <div class="card project-card" data-aos="flip-left" data-aos-delay="300">
+                <div class="project-img-box">
+                    <img src="Projects/p4.png" alt="Project 4" class="project-img">
+                    <video class="project-video" muted playsinline loop>
+                        <source src="Projects/vp4.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <h3 data-key="p4-t">Web Design Hub</h3>
+                <p data-key="p4-d">تصميم واجهات مستخدم مخصصة للعملاء.</p>
+                <a href="#" class="project-link" data-key="p-link">معاينة المشروع</a>
+            </div>
+
+            <div class="card project-card" data-aos="flip-left" data-aos-delay="400">
+                <div class="project-img-box">
+                    <img src="Projects/p5.png" alt="Project 5" class="project-img">
+                    <video class="project-video" muted playsinline loop>
+                        <source src="Projects/vp5.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <h3 data-key="p5-t">Auth UI System</h3>
+                <p data-key="p5-d">تصميم صفحات تسجيل الدخول والحماية بشكل عصري.</p>
+                <a href="#" class="project-link" data-key="p-link">معاينة المشروع</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section-padding" id="certificates">
+        <h2 class="gradient-text" style="font-size: 35px;" data-key="certs-header" data-aos="fade-up">الشهادات المحصل عليها</h2>
+        <div class="grid-container">
+            <div class="card" data-aos="zoom-in">
+                <i class="fas fa-microchip"></i>
+                <h3 data-key="c1-t">Supervised Machine Learning</h3>
+                <p data-key="c1-d">شهادة تخصص في الذكاء الاصطناعي وتعلم الآلة.</p>
+                <a href="Certifications/CERTIFICATON%20Supervised%20Machine%20Learning.pdf" target="_blank" class="project-link" data-key="c-btn">عرض الشهادة PDF</a>
+            </div>
+            <div class="card" data-aos="zoom-in" data-aos-delay="100">
+                <i class="fas fa-brain"></i>
+                <h3 data-key="c2-t">Deep Learning Onramp</h3>
+                <p data-key="c2-d">شهادة متقدمة من مؤسسة MATHWORKS العالمية.</p>
+                <a href="Certifications/Deep%20Learning%20Onramp%20MATHWORKS.pdf" target="_blank" class="project-link" data-key="c-btn">عرض الشهادة PDF</a>
+            </div>
+            <div class="card" data-aos="zoom-in" data-aos-delay="200">
+                <i class="fas fa-broadcast-tower"></i>
+                <h3 data-key="c3-t">Djezzy Workshop</h3>
+                <p data-key="c3-d">شهادة حضور ورشة العمل التقنية من شركة Djezzy.</p>
+                <a href="Certifications/DJEZZY%20TELECO%20workshop%20certification.pdf" target="_blank" class="project-link" data-key="c-btn">عرض الشهادة PDF</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="contact">
+        <h2 class="gradient-text" style="font-size: 35px;" data-key="contact-title" data-aos="fade-up">أرسل رسالة</h2>
+        <form class="contact-form" action="https://formspree.io/f/xkgdlkkr" method="POST" data-aos="zoom-in">
+            <div class="input-group"><input type="text" name="name" required><label data-key="l-name">الاسم بالكامل</label></div>
+            <div class="input-group"><input type="email" name="email" required><label data-key="l-email">البريد الإلكتروني</label></div>
+            <div class="input-group"><textarea name="message" rows="5" required></textarea><label data-key="l-msg">رسالتك هنا...</label></div>
+            <button type="submit" class="submit-btn" data-key="btn-send" style="width: 100%;">إرسال الآن</button>
+        </form>
+    </section>
+
+    <footer class="footer-minimal">
+        <div class="footer-container">
+            <div class="footer-info" data-aos="fade-right">
+                <a href="mailto:barmoulayoub00@gmail.com" class="footer-contact-item">
+                    <i class="fas fa-envelope" style="color: var(--primary-neon);"></i> barmoulayoub00@gmail.com
+                </a>
+                <a href="tel:+213697903669" class="footer-contact-item">
+                    <i class="fas fa-phone" style="color: var(--primary-neon);"></i> +213 697 90 36 69
+                </a>
+                <div class="social-icons-glow">
+                    <a href="https://www.facebook.com/profile.php?id=100046823078129" target="_blank" class="social-btn fb"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/ayoub.bl00/" target="_blank" class="social-btn ig"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/213697903669" target="_blank" class="social-btn wa"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div data-aos="zoom-in" style="text-align: center;">
+                <h4 style="margin-bottom: 12px; font-family: 'Rajdhani', sans-serif; color: var(--primary-neon); font-size: 16px; font-weight: 800; letter-spacing: 1px; text-shadow: 0 0 5px var(--glow-shadow);">
+                    <i class="fas fa-map-marker-alt" style="margin-left: 5px;"></i> TISSEMSILT, ALGERIA
+                </h4>
+                <a href="#" target="_blank" title="افتح في تطبيق الخرائط">
+                    <div class="small-map">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3251.123!2d1.8123!3d35.6072!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzXCsDM2JzI1LjkiTiAxwrA0OCc0NC4zIkU!5e0!3m2!1sar!2sdz!4v1625500000000!5m2!1sar!2sdz" 
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                        </iframe>
+                    </div>
+                </a>
+            </div>
+
+            <div class="footer-info" style="text-align: left;" data-aos="fade-left">
+                <p style="font-weight: 800; color: var(--primary-neon);">BERMOUL AYOUB</p>
+                <p style="font-size: 14px; opacity: 0.7;" data-key="f-role">Full-Stack Developer</p>
+                <p style="font-size: 12px; margin-top: 10px;">© 2025 All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        const translations = {
+            ar: {
+                "nav-home": "الرئيسية", "nav-skills": "المهارات", "nav-projects": "المشاريع", "nav-certs": "الشهادات", "nav-contact": "اتصل بي",
+                "hero-hello": "مرحباً بك، أنا أيوب", "hero-name-f": "Bermoul", "hero-name-l": "Ayoub", "hero-desc": "مطور Full-Stack متخصص في بناء تطبيقات ويب احترافية ومبتكرة بجودة عالية.",
+                "hero-btn": "تواصل معي", "cv-btn": "تحميل CV", "skills-title": "مهاراتي وتخصصاتي",
+                "s1-t": "تطوير الواجهات", "s1-d": "بناء واجهات مستخدم تفاعلية باستخدام React و Tailwind CSS.",
+                "s2-t": "البرمجة الخلفية", "s2-d": "تطوير أنظمة خلفية قوية باستخدام Node.js و Express.",
+                "s3-t": "قواعد البيانات", "s3-d": "تصميم وإدارة قواعد البيانات MongoDB و SQL.",
+                "projects-header": "آخر أعمالي",
+                "p1-t": "مشروع Louis Vuitton", "p1-d": "تصميم واجهة متجر الكتروني متكامل بجودة عالية.",
+                "p2-t": "متجر Ayoub Store", "p2-d": "منصة متكاملة لعرض و ادارة المنتجات مع لوحة تحكم.",
+                "p3-t": "CyberDev Portfolio", "p3-d": "موقع تعريفي للخدمات التقنية والبرمجية.",
+                "p4-t": "Web Design Hub", "p4-d": "تصميم واجهات مستخدم مخصصة للعملاء.",
+                "p5-t": "Auth UI System", "p5-d": "تصميم صفحات تسجيل الدخول والحماية بشكل عصري.",
+                "p-link": "معاينة المشروع", "certs-header": "الشهادات المحصل عليها",
+                "c1-t": "Supervised Machine Learning", "c1-d": "شهادة تخصص في الذكاء الاصطناعي وتعلم الآلة.",
+                "c2-t": "Deep Learning Onramp", "c2-d": "شهادة متقدمة من مؤسسة MATHWORKS العالمية.",
+                "c3-t": "Djezzy Workshop", "c3-d": "شهادة حضور ورشة العمل التقنية من شركة Djezzy.",
+                "c-btn": "عرض الشهادة PDF", "contact-title": "أرسل رسالة", "l-name": "الاسم بالكامل", "l-email": "البريد الإلكتروني", "l-msg": "رسالتك هنا...", "btn-send": "إرسال الآن",
+                "f-role": "مطور ويب متكامل", "roles": ["مطور واجهات ومواقع", "مهندس برمجيات", "مستقل"]
+            },
+            en: {
+                "nav-home": "Home", "nav-skills": "Skills", "nav-projects": "Projects", "nav-certs": "Certificates", "nav-contact": "Contact Me",
+                "hero-hello": "Welcome, I'm Ayoub", "hero-name-f": "Bermoul", "hero-name-l": "Ayoub", "hero-desc": "Full-Stack Developer specialized in building professional and innovative high-quality web applications.",
+                "hero-btn": "Contact Me", "cv-btn": "Download CV", "skills-title": "My Skills & Specializations",
+                "s1-t": "Frontend Dev", "s1-d": "Building interactive user interfaces using React and Tailwind CSS.",
+                "s2-t": "Backend Dev", "s2-d": "Developing robust backend systems using Node.js and Express.",
+                "s3-t": "Databases", "s3-d": "Designing and managing MongoDB and SQL databases.",
+                "projects-header": "My Latest Work",
+                "p1-t": "Louis Vuitton Project", "p1-d": "High-fidelity integrated e-commerce store interface design.",
+                "p2-t": "Ayoub Store", "p2-d": "Integrated platform for product display and management with dashboard.",
+                "p3-t": "CyberDev Portfolio", "p3-d": "Landing page for technical and software services.",
+                "p4-t": "Web Design Hub", "p4-d": "Custom user interface design for clients.",
+                "p5-t": "Auth UI System", "p5-d": "Modern design for login and security pages.",
+                "p-link": "Preview Project", "certs-header": "Certifications Earned",
+                "c1-t": "Supervised Machine Learning", "c1-d": "Specialization certificate in AI and Machine Learning.",
+                "c2-t": "Deep Learning Onramp", "c2-d": "Advanced certificate from the global MATHWORKS institution.",
+                "c3-t": "Djezzy Workshop", "c3-d": "Attendance certificate for the technical workshop from Djezzy.",
+                "c-btn": "View PDF Certificate", "contact-title": "Send a Message", "l-name": "Full Name", "l-email": "Email Address", "l-msg": "Your message here...", "btn-send": "Send Now",
+                "f-role": "Full-Stack Developer", "roles": ["Full-Stack Developer", "Software Engineer", "Freelancer"]
+            },
+            fr: {
+                "nav-home": "Accueil", "nav-skills": "Compétences", "nav-projects": "Projets", "nav-certs": "Certificats", "nav-contact": "Contact",
+                "hero-hello": "Bienvenue, je suis Ayoub", "hero-name-f": "Bermoul", "hero-name-l": "Ayoub", "hero-desc": "Développeur Full-Stack spécialisé dans la création d'applications web professionnelles et innovantes.",
+                "hero-btn": "Contactez-moi", "cv-btn": "Télécharger CV", "skills-title": "Mes Compétences",
+                "s1-t": "Dév Frontend", "s1-d": "Création d'interfaces utilisateur interactives avec React et Tailwind CSS.",
+                "s2-t": "Dév Backend", "s2-d": "Développement de systèmes backend robustes avec Node.js et Express.",
+                "s3-t": "Bases de Données", "s3-d": "Conception et gestion de bases de données MongoDB et SQL.",
+                "projects-header": "Mes Derniers Travaux",
+                "p1-t": "Projet Louis Vuitton", "p1-d": "Conception d'interface e-commerce intégrée de haute qualité.",
+                "p2-t": "Ayoub Store", "p2-d": "Plateforme complète de gestion de produits avec tableau de bord.",
+                "p3-t": "CyberDev Portfolio", "p3-d": "Site vitrine pour services techniques et logiciels.",
+                "p4-t": "Web Design Hub", "p4-d": "Conception d'interfaces utilisateur personnalisées pour les clients.",
+                "p5-t": "Auth UI System", "p5-d": "Design moderne pour les pages de connexion et de sécurité.",
+                "p-link": "Voir le Projet", "certs-header": "Certifications Obtenues",
+                "c1-t": "Supervised Machine Learning", "c1-d": "Certificat de spécialisation en IA et Machine Learning.",
+                "c2-t": "Deep Learning Onramp", "c2-d": "Certificat avancé de l'institution mondiale MATHWORKS.",
+                "c3-t": "Djezzy Workshop", "c3-d": "Certificat de participation à l'atelier technique de Djezzy.",
+                "c-btn": "Voir le Certificat PDF", "contact-title": "Envoyer un Message", "l-name": "Nom Complet", "l-email": "Email", "l-msg": "Votre message ici...", "btn-send": "Envoyer",
+                "f-role": "Développeur Full-Stack", "roles": ["Développeur Full-Stack", "Ingénieur Logiciel", "Freelance"]
+            }
+        };
+
+        function changeLanguage(lang) {
+            document.documentElement.lang = lang;
+            const dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.dir = dir;
+            document.body.style.direction = dir;
+            
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if(translations[lang][key]) el.textContent = translations[lang][key];
+            });
+            document.getElementById('lang-menu').classList.remove('show');
+            resetTyping(lang);
+        }
+
+        let rI = 0, cI = 0, isDeleting = false, typingTimeout;
+        function type(lang) {
+            const roles = translations[lang].roles;
+            const current = roles[rI];
+            document.getElementById('typing-text').textContent = isDeleting ? current.substring(0, cI--) : current.substring(0, cI++);
+            
+            let speed = isDeleting ? 50 : 150;
+            if (!isDeleting && cI > current.length) { speed = 2000; isDeleting = true; }
+            else if (isDeleting && cI < 0) { isDeleting = false; rI = (rI + 1) % roles.length; speed = 500; }
+            
+            typingTimeout = setTimeout(() => type(lang), speed);
+        }
+
+        function resetTyping(lang) {
+            clearTimeout(typingTimeout);
+            rI = 0; cI = 0; isDeleting = false;
+            type(lang);
+        }
+
+        document.getElementById('theme-switcher').onclick = () => {
+            document.body.classList.toggle('light-mode');
+            const icon = document.querySelector('#theme-switcher i');
+            icon.classList.toggle('fa-sun'); icon.classList.toggle('fa-moon');
+        };
+
+        document.getElementById('lang-btn').onclick = (e) => { e.stopPropagation(); document.getElementById('lang-menu').classList.toggle('show'); };
+        window.onclick = () => document.getElementById('lang-menu').classList.remove('show');
+
+        // Video Hover Logic
+        document.querySelectorAll('.project-card').forEach(card => {
+            const video = card.querySelector('.project-video');
+            let playDelay;
+
+            card.addEventListener('mouseenter', () => {
+                // تأخير تشغيل الفيديو لمدة 600 مللي ثانية للتأكد من رغبة المستخدم في المشاهدة
+                playDelay = setTimeout(() => {
+                    video.classList.add('playing');
+                    video.play();
+                }, 600);
+            });
+
+            card.addEventListener('mouseleave', () => {
+                clearTimeout(playDelay);
+                video.pause();
+                video.currentTime = 0;
+                video.classList.remove('playing');
+            });
+        });
+
+        type('ar');
+    </script>
+</body>
+</html>
